@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shoot Your Shot 💘</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+            text-align: center;
+            color: #333;
+        }
+
+        .screen { display: none; padding: 40px 20px; }
+        .active { display: block; }
+
+        h1 { color: #ff4d88; }
+
+        button {
+            padding: 12px 22px;
+            border-radius: 12px;
+            border: none;
+            background: #ff4d88;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+        }
+
+        #gameArea {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 30px auto;
+        }
+
+        #target {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                #ff4d4d 0%, #ff4d4d 10%,
+                #fff 10%, #fff 20%,
+                #4d79ff 20%, #4d79ff 30%,
+                #000 30%, #000 40%,
+                #ffd633 40%, #ffd633 50%);
+            cursor: crosshair;
+        }
+
+        #arrow {
+            position: absolute;
+            width: 60px;
+            transition: all 0.7s ease-out;
+            left: -80px;
+            top: 140px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            min-height: 80px;
+            white-space: pre-line;
+        }
+
+        .yes { background: #ff4d88; }
+        .no { background: #ccc; color: #333; }
+    </style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div id="start" class="screen active">
+    <h1>🏹 A Small Challenge 💘</h1>
+    <p>Only the one who knows us best can reach the final question…</p>
+    <button onclick="next('riddle')">Start</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="riddle" class="screen">
+    <h1>🧩 One Question First</h1>
+    <p>
+        Not your name, not mine,<br>
+        But what we call each other all the time 💕<br><br>
+        What is our nickname?
+    </p>
+
+    <input id="answer" placeholder="Type your answer">
+    <br>
+    <button onclick="checkRiddle()">Submit</button>
+    <p id="riddleMsg"></p>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="game" class="screen">
+    <h1>🏹 Shoot Your Shot</h1>
+    <p>You only get ONE shot 😤</p>
+
+    <div id="gameArea">
+        <img id="arrow" src="https://cdn-icons-png.flaticon.com/512/32/32195.png">
+        <div id="target" onclick="shoot(event)"></div>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<!-- SCREEN 4 -->
+<div id="final" class="screen">
+    <h1>💌</h1>
+    <p id="finalText"></p>
+    <button class="yes" onclick="yes()">YES 💕</button>
+    <button class="no" onclick="no()">NO 🙈</button>
+</div>
+
+<script>
+function next(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function checkRiddle() {
+    let ans = document.getElementById("answer").value.toLowerCase().trim();
+
+    if (ans === "lallu") {
+        next('game');
+    } else {
+        document.getElementById("riddleMsg").innerText =
+        "That’s not it… think cuter 😌💕";
+    }
+}
+
+let shotTaken = false;
+
+function shoot(event) {
+    if (shotTaken) return;
+    shotTaken = true;
+
+    let arrow = document.getElementById("arrow");
+    let rect = event.target.getBoundingClientRect();
+
+    let x = event.clientX - rect.left;
+    let y = event.clientY - rect.top;
+
+    arrow.style.left = x + "px";
+    arrow.style.top = y + "px";
+
+    let cx = rect.width / 2;
+    let cy = rect.height / 2;
+
+    let dx = x - cx;
+    let dy = y - cy;
+    let d = Math.sqrt(dx*dx + dy*dy);
+
+    let score = d < 60 ? 10 : 5;
+
+    if (score === 10) {
+        document.getElementById("result").innerText =
+        "You shot a 10 but you're my 11:11 ✨💕\n" +
+        "Happy 6 months lallu <3\n" +
+        "Can’t wait to spend the rest of eternity with you 💫\n" +
+        "The honeymoon phase might have ended but we’ll be forever 💖";
+    } else {
+        document.getElementById("result").innerText =
+        "Not perfect… but still perfect to me 💕";
+    }
+
+    setTimeout(() => {
+        next('final');
+
+        document.getElementById("finalText").innerText =
+        "Will you forever be mine? 💕";
+
+    }, 1400);
+}
+
+function yes() {
+    document.getElementById("finalText").innerText =
+    "I knew it 😭💕 Happy 6 months my love 🫶";
+}
+
+function no() {
+    document.getElementById("finalText").innerText =
+    "Error 404: Wrong answer 😤 Try again 😂💕";
+}
+</script>
+
+</body>
+</html>
